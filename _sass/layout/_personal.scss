@@ -1,0 +1,198 @@
+:root:not([data-theme="dark"]) {
+  --global-base-color: #2f6b57;
+  --global-bg-color: #f8faf8;
+  --global-footer-bg-color: #eef3ef;
+  --global-border-color: #dce6df;
+  --global-link-color: #2f6b57;
+  --global-link-color-hover: #194b3a;
+  --global-link-color-visited: #466d5b;
+  --global-masthead-link-color: #24352e;
+  --global-masthead-link-color-hover: #2f6b57;
+  --global-text-color: #24352e;
+  --global-text-color-light: #62736b;
+  --global-thead-color: #edf3ee;
+}
+
+.page--home {
+  @include full();
+
+  .page__title {
+    display: none;
+  }
+}
+
+body {
+  padding-bottom: 0;
+}
+
+.page__footer {
+  position: relative;
+  bottom: auto;
+}
+
+.home-hero {
+  display: grid;
+  grid-template-areas: "copy mark";
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 0.7fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  min-height: 390px;
+  padding: clamp(2rem, 6vw, 5rem);
+  overflow: hidden;
+  border: 1px solid var(--global-border-color);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(ellipse at 85% 10%, rgba(47, 107, 87, 0.1), transparent 42%),
+    var(--global-thead-color);
+}
+
+.home-hero__copy {
+  grid-area: copy;
+  max-width: 35rem;
+}
+
+.home-hero__eyebrow,
+.home-note__eyebrow {
+  margin: 0 0 1rem;
+  color: var(--global-base-color);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.home-hero h1 {
+  margin: 0;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+
+.home-hero__lead {
+  max-width: 28rem;
+  margin: 1.5rem 0 2rem;
+  color: var(--global-text-color-light);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.6;
+}
+
+.home-hero .home-hero__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 0.45rem;
+  background: var(--global-base-color);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: transform 160ms ease, background-color 160ms ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background: var(--global-link-color-hover);
+    color: #fff;
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--global-base-color);
+    outline-offset: 3px;
+  }
+}
+
+.home-hero__mark {
+  display: grid;
+  grid-area: mark;
+  place-items: center;
+  width: min(100%, 290px);
+  aspect-ratio: 1;
+  justify-self: center;
+  border: 1px solid var(--global-border-color);
+  border-radius: 50%;
+  background: var(--global-bg-color);
+  box-shadow: 0 1.5rem 4rem rgba(35, 67, 53, 0.08);
+  color: var(--global-base-color);
+  font-family: Georgia, serif;
+  font-size: clamp(4rem, 10vw, 7rem);
+  font-weight: 700;
+  letter-spacing: -0.08em;
+}
+
+.home-note {
+  max-width: 42rem;
+  margin: clamp(3rem, 7vw, 5.5rem) auto 2rem;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--global-base-color);
+}
+
+.home-note__eyebrow {
+  margin-bottom: 0.6rem;
+}
+
+.home-note h2 {
+  margin: 0 0 0.7rem;
+  border: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.home-note p:last-child {
+  margin-bottom: 0;
+  color: var(--global-text-color-light);
+  font-size: 1.05rem;
+}
+
+.author__avatar-fallback {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--global-base-color);
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+
+  @include breakpoint($large) {
+    width: 80px;
+    height: 80px;
+    margin: 5px;
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-hero {
+    grid-template-areas:
+      "mark"
+      "copy";
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    min-height: 0;
+    padding: 2rem 1.5rem;
+  }
+
+  .home-hero__mark {
+    width: 112px;
+    font-size: 2.75rem;
+  }
+
+  .home-hero__copy {
+    text-align: center;
+  }
+
+  .home-hero__lead {
+    margin: 1rem auto 1.5rem;
+  }
+
+  .home-note {
+    margin-top: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__button {
+    transition: none;
+  }
+}
